@@ -1,0 +1,79 @@
+---
+import { siteConfig } from '../config/site.config';
+const { address, contact, social, nav } = siteConfig;
+const year = new Date().getFullYear();
+
+const socialLinks = [
+	{ key: 'instagram', label: 'Instagram', href: social.instagram },
+	{ key: 'facebook', label: 'Facebook', href: social.facebook },
+	{ key: 'tiktok', label: 'TikTok', href: social.tiktok },
+	{ key: 'youtube', label: 'YouTube', href: social.youtube },
+].filter((s) => Boolean(s.href));
+---
+
+<footer class="border-t border-black/5 bg-surface-muted">
+	<div class="mx-auto max-w-7xl px-6 py-16">
+		<div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+			<div class="lg:col-span-2">
+				<p class="text-xl font-bold text-ink">{siteConfig.shortName}</p>
+				<p class="mt-3 max-w-sm text-sm text-ink-muted">{siteConfig.description}</p>
+				<div class="mt-5 flex gap-3">
+					{
+						socialLinks.map((s) => (
+							<a
+								href={s.href}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="text-sm font-medium text-ink-muted transition hover:text-brand-600"
+							>
+								{s.label}
+							</a>
+						))
+					}
+				</div>
+			</div>
+
+			<div>
+				<h3 class="text-sm font-semibold uppercase tracking-wider text-ink">Navegacao</h3>
+				<ul class="mt-4 space-y-2">
+					{
+						nav.map((item) => (
+							<li>
+								<a
+									href={item.href}
+									class="text-sm text-ink-muted transition hover:text-brand-600"
+								>
+									{item.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div>
+				<h3 class="text-sm font-semibold uppercase tracking-wider text-ink">Contato</h3>
+				<address class="mt-4 space-y-2 text-sm not-italic text-ink-muted">
+					<p>{address.street}</p>
+					<p>{address.city} - {address.region}, {address.postalCode}</p>
+					<p>
+						<a href={`tel:${contact.phone.replace(/\s|-/g, '')}`} class="transition hover:text-brand-600">
+							{contact.phone}
+						</a>
+					</p>
+					<p>
+						<a href={`mailto:${contact.email}`} class="transition hover:text-brand-600">
+							{contact.email}
+						</a>
+					</p>
+				</address>
+			</div>
+		</div>
+
+		<div
+			class="mt-12 border-t border-black/5 pt-6 text-center text-sm text-ink-muted"
+		>
+			<p>&copy; {year} {siteConfig.legalName}. Todos os direitos reservados.</p>
+		</div>
+	</div>
+</footer>

@@ -1,0 +1,16 @@
+{
+  "name": "Nome do Produto",
+  "short_name": "Produto",
+  "description": "Descricao curta do produto/servico.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
