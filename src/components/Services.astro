@@ -1,0 +1,77 @@
+---
+import { siteConfig } from '../config/site.config';
+
+const { services } = siteConfig;
+---
+
+<section id="servicos" class="bg-surface py-20 lg:py-28">
+	<div class="mx-auto max-w-7xl px-6">
+		<div class="mx-auto max-w-2xl text-center">
+			<span class="text-sm font-semibold uppercase tracking-widest text-brand-600">
+				{services.eyebrow}
+			</span>
+			<h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+				{services.title}
+			</h2>
+			<p class="mt-4 text-lg text-ink-muted">{services.subtitle}</p>
+		</div>
+
+		<ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+			{
+				services.items.map((service) => (
+					<li class="group relative flex flex-col rounded-3xl border border-black/5 bg-surface p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl">
+						{service.badge && (
+							<span class="absolute right-5 top-5 rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold text-brand-700">
+								{service.badge}
+							</span>
+						)}
+
+						<h3 class="font-display text-xl font-bold text-ink">{service.title}</h3>
+
+						<p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
+							{service.description}
+						</p>
+
+						<ul class="mt-5 space-y-2">
+							{service.highlights.map((highlight) => (
+								<li class="flex items-start gap-2 text-sm text-ink">
+									<svg
+										class="mt-0.5 h-4 w-4 shrink-0 text-brand-500"
+										fill="none"
+										viewBox="0 0 24 24"
+										stroke="currentColor"
+										stroke-width="2.5"
+										aria-hidden="true"
+									>
+										<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+									</svg>
+									<span>{highlight}</span>
+								</li>
+							))}
+						</ul>
+
+						<div class="mt-6 flex items-end justify-between border-t border-black/5 pt-5">
+							<div>
+								{service.price && (
+									<p class="font-display text-lg font-bold text-brand-700">{service.price}</p>
+								)}
+								{service.duration && (
+									<p class="text-xs text-ink-muted">Duração média: {service.duration}</p>
+								)}
+							</div>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+
+		<div class="mt-12 text-center">
+			<a
+				href={services.cta.href}
+				class="inline-block rounded-theme bg-brand-600 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-brand-600/20 transition hover:bg-brand-700 hover:shadow-brand-600/30 active:scale-95"
+			>
+				{services.cta.label}
+			</a>
+		</div>
+	</div>
+</section>
