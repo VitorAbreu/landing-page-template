@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.seudominio.com.br/sitemap-index.xml
+Sitemap: https://vitorabreu.github.io/landing-page-template/sitemap-index.xml

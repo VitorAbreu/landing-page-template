@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import SEO from '../components/SEO.astro';
-import { siteConfig } from '../config/site.config';
+import { siteConfig, assetPath } from '../config/site.config';
 
 interface Props {
   title?: string;
@@ -9,11 +9,9 @@ interface Props {
   image?: string;
   path?: string;
   noindex?: boolean;
-  rating?: number;
-  reviewCount?: number;
 }
 
-const { title, description, image, path, noindex, rating, reviewCount } = Astro.props;
+const { title, description, image, path, noindex } = Astro.props;
 const lang = siteConfig.locale.split('_')[0];
 ---
 
@@ -22,11 +20,10 @@ const lang = siteConfig.locale.split('_')[0];
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" sizes="any" />
-		<link rel="apple-touch-icon" href="/favicon.svg" />
-		<link rel="manifest" href="/site.webmanifest" />
-		<meta name="theme-color" content="#4f46e5" />
+		<link rel="icon" type="image/svg+xml" href={assetPath('/favicon.svg')} />
+		<link rel="icon" href={assetPath('/favicon.ico')} sizes="any" />
+		<link rel="apple-touch-icon" href={assetPath('/favicon.svg')} />
+		<link rel="manifest" href={assetPath('/site.webmanifest')} />
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,8 +38,6 @@ const lang = siteConfig.locale.split('_')[0];
 			image={image}
 			path={path}
 			noindex={noindex}
-			rating={rating}
-			reviewCount={reviewCount}
 		/>
 	</head>
 	<body>

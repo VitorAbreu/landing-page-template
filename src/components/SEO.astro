@@ -1,67 +1,16 @@
 ---
 import { siteConfig } from '../config/site.config';
-
-interface Props {
-  title?: string;
-  description?: string;
-  image?: string;
-  /** Caminho da pagina, ex.: "/sobre". Default: home. */
-  path?: string;
-  noindex?: boolean;
-  /** Nota e total de avaliacoes para o schema (vem da API/fallback). */
-  rating?: number;
-  reviewCount?: number;
-}
-
-const {
-  title,
-  description = siteConfig.description,
-  image = siteConfig.seo.ogImage,
-  path = '/',
-  noindex = false,
-  rating = siteConfig.testimonials.rating,
-  reviewCount = siteConfig.testimonials.totalReviews,
-} = Astro.props;
-
-const pageTitle = title ? `${title} | ${siteConfig.name}` : `${siteConfig.name} — ${siteConfig.description}`;
-const canonical = new URL(path, siteConfig.url).href;
-const ogImage = new URL(image, siteConfig.url).href;
-
-// Dados estruturados (schema.org) para SEO local e rich results.
+interface Props { title?: string; description?: string; image?: string; path?: string; noindex?: boolean }
+const { title, description = siteConfig.description, image = siteConfig.seo.ogImage, path = '/', noindex = false } = Astro.props;
+const pageTitle = title ?? 'Engenharia Ambiental em Mortugaba | MA Engenharia Ambiental';
+const canonical = `${siteConfig.url}${path === '/' ? '' : path}`;
+const ogImage = image.startsWith('/') ? `${siteConfig.url}${image}` : image;
 const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': siteConfig.businessType,
-  name: siteConfig.name,
-  legalName: siteConfig.legalName,
-  description: siteConfig.description,
-  url: siteConfig.url,
-  image: ogImage,
-  email: siteConfig.contact.email,
-  telephone: siteConfig.contact.phone,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: siteConfig.address.street,
-    addressLocality: siteConfig.address.city,
-    addressRegion: siteConfig.address.region,
-    postalCode: siteConfig.address.postalCode,
-    addressCountry: siteConfig.address.country,
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: siteConfig.address.latitude,
-    longitude: siteConfig.address.longitude,
-  },
-  openingHours: siteConfig.openingHours,
-  sameAs: Object.values(siteConfig.social).filter(Boolean),
-  ...(reviewCount > 0 && {
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: rating,
-      reviewCount: reviewCount,
-      bestRating: 5,
-      worstRating: 1,
-    },
-  }),
+  '@context': 'https://schema.org', '@type': ['ProfessionalService', 'LocalBusiness'], '@id': `${siteConfig.url}#business`, name: siteConfig.name,
+  description: siteConfig.description, url: siteConfig.url, logo: `${siteConfig.url}/images/ma-logo-optimized.jpeg`, image: ogImage, email: siteConfig.contact.email, telephone: siteConfig.contact.phone,
+  address: { '@type': 'PostalAddress', streetAddress: siteConfig.address.street, addressLocality: siteConfig.address.city, addressRegion: siteConfig.address.region, postalCode: siteConfig.address.postalCode, addressCountry: siteConfig.address.country },
+  areaServed: siteConfig.areaServed.map((name) => ({ '@type': 'AdministrativeArea', name })), openingHours: siteConfig.openingHours, sameAs: Object.values(siteConfig.social).filter(Boolean),
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Serviços de engenharia ambiental', itemListElement: ['Regularização de imóveis rurais', 'CEFIR e CAR', 'Topografia e georreferenciamento', 'Licenciamento ambiental', 'PGRS e PRAD', 'Outorga d’água'].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })) },
 };
 ---
 
@@ -70,24 +19,7 @@ const jsonLd = {
 <meta name="keywords" content={siteConfig.seo.keywords.join(', ')} />
 <link rel="canonical" href={canonical} />
 <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
-<meta name="generator" content={Astro.generator} />
-
-<!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content={siteConfig.name} />
-<meta property="og:title" content={pageTitle} />
-<meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
-<meta property="og:image" content={ogImage} />
-<meta property="og:locale" content={siteConfig.locale} />
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={pageTitle} />
-<meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={ogImage} />
-{siteConfig.seo.twitterHandle && (
-  <meta name="twitter:site" content={siteConfig.seo.twitterHandle} />
-)}
-
+<meta name="theme-color" content="#032a21" />
+<meta property="og:type" content="website" /><meta property="og:site_name" content={siteConfig.name} /><meta property="og:title" content={pageTitle} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={ogImage} /><meta property="og:locale" content="pt_BR" />
+<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={pageTitle} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImage} />
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />

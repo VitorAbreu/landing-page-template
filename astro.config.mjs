@@ -5,11 +5,10 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
-import { siteConfig } from './src/config/site.config.ts';
-
 // https://astro.build/config
 export default defineConfig({
-  site: siteConfig.url,
+  site: 'https://vitorabreu.github.io',
+  base: '/landing-page-template',
   integrations: [react(), sitemap()],
 
   vite: {

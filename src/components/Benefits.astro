@@ -1,0 +1,24 @@
+<section id="regularizacao" class="bg-surface-warm py-20 lg:py-28">
+  <div class="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+    <div>
+      <span class="eyebrow text-brand-700">Regularização de imóveis rurais</span>
+      <h2 class="section-title mt-3 text-forest-950">Seu patrimônio merece clareza para crescer</h2>
+      <p class="mt-5 text-lg leading-relaxed text-ink-muted">A documentação organizada ajuda a reduzir incertezas, valorizar a propriedade e planejar os próximos passos com responsabilidade ambiental.</p>
+      <a href="https://wa.me/5577991975319?text=Ol%C3%A1!%20Gostaria%20de%20entender%20como%20regularizar%20meu%20im%C3%B3vel%20rural." class="mt-8 inline-flex rounded-theme bg-brand-700 px-6 py-3.5 font-bold text-white shadow-lg shadow-brand-700/20 transition hover:bg-brand-800">Falar sobre minha propriedade</a>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {[
+        ['01', 'Segurança jurídica', 'Tenha os documentos certos para cada etapa do seu imóvel.'],
+        ['02', 'Valorização patrimonial', 'Uma propriedade organizada está mais preparada para oportunidades.'],
+        ['03', 'Acesso a crédito', 'A regularidade documental pode facilitar análises e negociações.'],
+        ['04', 'Respeito ao meio ambiente', 'Planeje o uso do solo e dos recursos com responsabilidade.'],
+      ].map(([number, title, text]) => (
+        <article class="rounded-2xl border border-brand-100 bg-white p-6 shadow-sm">
+          <span class="text-sm font-extrabold text-brand-700">{number}</span>
+          <h3 class="mt-5 text-lg font-bold text-forest-950">{title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

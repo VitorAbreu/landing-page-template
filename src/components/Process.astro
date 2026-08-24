@@ -1,0 +1,23 @@
+<section id="processo" class="bg-surface py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="eyebrow text-brand-700">Como trabalhamos</span>
+      <h2 class="section-title mt-3 text-forest-950">Um processo claro, do diagnóstico à entrega</h2>
+      <p class="mt-4 text-lg text-ink-muted">Você entende o que precisa ser feito e acompanha cada etapa com orientação técnica.</p>
+    </div>
+    <ol class="mt-12 grid gap-5 md:grid-cols-4">
+      {[
+        ['01', 'Diagnóstico', 'Entendemos o objetivo, a situação atual e os documentos disponíveis.'],
+        ['02', 'Levantamento', 'Reunimos dados documentais e de campo para formar uma base confiável.'],
+        ['03', 'Elaboração', 'Preparamos plantas, relatórios, cadastros e protocolos necessários.'],
+        ['04', 'Acompanhamento', 'Orientamos os próximos passos e entregamos o material organizado.'],
+      ].map(([number, title, text]) => (
+        <li class="relative rounded-2xl border border-brand-100 bg-surface-warm p-6">
+          <span class="text-sm font-extrabold text-brand-700">{number}</span>
+          <h3 class="mt-5 text-lg font-bold text-forest-950">{title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,16 +1,10 @@
 {
-  "name": "Nome do Produto",
-  "short_name": "Produto",
-  "description": "Descricao curta do produto/servico.",
-  "start_url": "/",
+  "name": "MA Engenharia Ambiental",
+  "short_name": "MA Ambiental",
+  "description": "Engenharia ambiental, regularização rural e topografia em Mortugaba e no Sudoeste da Bahia.",
+  "start_url": "/landing-page-template/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#4f46e5",
-  "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    }
-  ]
+  "background_color": "#032a21",
+  "theme_color": "#032a21",
+  "icons": [{ "src": "/landing-page-template/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }
