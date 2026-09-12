@@ -1,0 +1,21 @@
+{
+  "name": "MA Engenharia Ambiental",
+  "short_name": "MA Ambiental",
+  "description": "Engenharia ambiental, regularização rural e topografia em Mortugaba e no Sudoeste da Bahia.",
+  "start_url": "/landing-page-template/",
+  "display": "standalone",
+  "background_color": "#032a21",
+  "theme_color": "#032a21",
+  "icons": [
+    {
+      "src": "/landing-page-template/favicon/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/landing-page-template/favicon/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

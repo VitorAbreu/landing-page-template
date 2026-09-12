@@ -20,10 +20,12 @@ const lang = siteConfig.locale.split('_')[0];
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href={assetPath('/favicon.svg')} />
-		<link rel="icon" href={assetPath('/favicon.ico')} sizes="any" />
-		<link rel="apple-touch-icon" href={assetPath('/favicon.svg')} />
-		<link rel="manifest" href={assetPath('/site.webmanifest')} />
+		<link rel="icon" href={assetPath('/favicon/favicon.ico')} sizes="any" />
+		<link rel="icon" type="image/png" sizes="32x32" href={assetPath('/favicon/favicon-32x32.png')} />
+		<link rel="icon" type="image/png" sizes="16x16" href={assetPath('/favicon/favicon-16x16.png')} />
+		<link rel="apple-touch-icon" sizes="180x180" href={assetPath('/favicon/apple-touch-icon.png')} />
+		<link rel="manifest" href={assetPath('/favicon/site.webmanifest')} />
+		<meta name="theme-color" content="#032a21" />
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
